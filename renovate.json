@@ -1,6 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:best-practices", "schedule:weekly"],
+  "ignorePresets": ["security:minimumReleaseAgeNpm"],
+  "minimumReleaseAge": "14 days",
   "labels": ["dependencies"],
   "packageRules": [
     {
