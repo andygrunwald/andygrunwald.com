@@ -31,4 +31,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
         with:
-          args: "--no-progress './dist/**/*.html' './dist/**/*.xml' --exclude 'fonts\\.gstatic\\.com' --exclude 'www\\.linkedin\\.com/in/' --exclude 'php@7.2'"
+          # The .com sites in the long exclude block automated requests (HTTP 403).
+          # users.soe.ucsc.edu serves a certificate that lychee cannot verify.
+          args: "--no-progress --root-dir '${{ github.workspace }}/dist' './dist/**/*.html' './dist/**/*.xml' --exclude 'fonts\\.gstatic\\.com' --exclude 'www\\.linkedin\\.com/in/' --exclude 'php@7.2' --exclude '^https?://([^/]+\\.)?(goinactionbook|javased|manualowl|medium|mysql|npmjs|quora|reddit|x)\\.com(/|$)' --exclude 'users\\.soe\\.ucsc\\.edu'"
